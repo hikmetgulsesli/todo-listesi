@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Odak | Yükleniyor...</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .tonal-shift-bg {
+            background-color: #0c1324;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#23293c",
+                        "surface-tint": "#bdc2ff",
+                        "surface-bright": "#33394c",
+                        "tertiary-fixed-dim": "#ffb2b9",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#1d00a5",
+                        "background": "#0c1324",
+                        "surface-variant": "#2e3447",
+                        "surface-dim": "#0c1324",
+                        "on-primary-fixed": "#000767",
+                        "on-tertiary-fixed": "#400010",
+                        "on-background": "#dce1fb",
+                        "inverse-on-surface": "#2a3043",
+                        "on-surface-variant": "#c7c4d7",
+                        "primary": "#bdc2ff",
+                        "tertiary": "#ffb2b9",
+                        "outline-variant": "#464554",
+                        "primary-container": "#7c87f3",
+                        "on-secondary-fixed": "#0f0069",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-tertiary-container": "#5b001a",
+                        "tertiary-fixed": "#ffdadc",
+                        "primary-fixed": "#e0e0ff",
+                        "secondary-container": "#3626ce",
+                        "surface-container-highest": "#2e3447",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "on-secondary-container": "#b3b1ff",
+                        "outline": "#908fa0",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "inverse-primary": "#4953bc",
+                        "on-primary-container": "#081486",
+                        "surface-container-lowest": "#070d1f",
+                        "on-error": "#690005",
+                        "secondary": "#c3c0ff",
+                        "surface-container": "#191f31",
+                        "secondary-fixed": "#e2dfff",
+                        "inverse-surface": "#dce1fb",
+                        "on-tertiary": "#67001f",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "surface": "#0c1324",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ea6479",
+                        "on-tertiary-fixed-variant": "#891933",
+                        "on-primary": "#131e8c",
+                        "surface-container-low": "#151b2d",
+                        "on-surface": "#dce1fb",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30 selection:text-primary min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-8 h-20 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-12">
+<span class="text-2xl font-bold tracking-tighter text-slate-50 font-headline">Odak</span>
+<div class="hidden md:flex gap-8 font-['Manrope'] font-medium tracking-tight">
+<a class="text-indigo-300 font-semibold border-b-2 border-indigo-500 pb-1" href="#">Bugün</a>
+<a class="text-slate-400 hover:text-slate-200 transition-colors duration-300" href="#">Planlanmış</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="bg-indigo-500/20 text-indigo-400 px-5 py-2 rounded-xl text-sm font-semibold scale-95 active:opacity-80 transition-all">
+                Yeni Görev
+            </button>
+<div class="flex gap-4 text-slate-400">
+<span class="material-symbols-outlined hover:bg-slate-800/40 p-2 rounded-full cursor-pointer transition-colors" data-icon="settings">settings</span>
+<span class="material-symbols-outlined hover:bg-slate-800/40 p-2 rounded-full cursor-pointer transition-colors" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</nav>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-slate-900/50 flex-col py-8 gap-4 pt-24">
+<div class="px-6 mb-8">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high mb-4 animate-pulse-subtle"></div>
+<h3 class="text-slate-50 font-bold text-xl font-headline">Hoş Geldin</h3>
+<p class="text-slate-500 text-sm font-['Inter'] tracking-wide">Odaklanma Zamanı</p>
+</div>
+<nav class="flex flex-col flex-1">
+<div class="bg-indigo-500/10 text-indigo-300 border-r-4 border-indigo-500 font-bold px-4 py-3 flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-['Inter'] text-sm tracking-wide">Tüm Görevler</span>
+</div>
+<a class="text-slate-500 hover:text-slate-300 px-4 py-3 flex items-center gap-3 hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="radio_button_checked">radio_button_checked</span>
+<span class="font-['Inter'] text-sm tracking-wide">Aktif</span>
+</a>
+<a class="text-slate-500 hover:text-slate-300 px-4 py-3 flex items-center gap-3 hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+<span class="font-['Inter'] text-sm tracking-wide">Tamamlanmış</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 bg-surface-container-high rounded-xl text-slate-300 text-sm font-semibold hover:bg-surface-container-highest transition-colors">
+                Hızlı Ekle
+            </button>
+</div>
+<div class="mt-8 flex flex-col gap-1">
+<a class="text-slate-600 hover:text-slate-300 px-4 py-2 flex items-center gap-3 text-xs uppercase tracking-widest transition-all" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="archive">archive</span>
+                Arşiv
+            </a>
+<a class="text-slate-600 hover:text-slate-300 px-4 py-2 flex items-center gap-3 text-xs uppercase tracking-widest transition-all" href="#">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+                Çöp Kutusu
+            </a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-64 pt-28 px-8 pb-12 flex-1">
+<header class="mb-12">
+<div class="h-10 w-48 bg-surface-container-low rounded-lg animate-pulse-subtle mb-4"></div>
+<p class="text-on-surface-variant font-body">Görevler yükleniyor...</p>
+</header>
+<!-- Skeleton Grid / List View -->
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+<!-- Skeleton Card 1 (Large/Featured Hero) -->
+<div class="lg:col-span-2 bg-surface-container-low p-8 rounded-xl flex flex-col gap-6 relative overflow-hidden">
+<div class="flex justify-between items-start">
+<div class="space-y-3 w-2/3">
+<div class="h-8 bg-surface-container-high rounded-md animate-pulse-subtle w-full"></div>
+<div class="h-4 bg-surface-container-high/60 rounded-md animate-pulse-subtle w-4/5"></div>
+</div>
+<div class="w-24 h-8 bg-surface-container-high rounded-full animate-pulse-subtle"></div>
+</div>
+<div class="mt-4 flex gap-4">
+<div class="w-10 h-10 rounded-full bg-surface-container-high animate-pulse-subtle"></div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high animate-pulse-subtle"></div>
+</div>
+<!-- Glassmorphism accent for depth -->
+<div class="absolute bottom-[-20px] right-[-20px] w-64 h-64 bg-primary/5 blur-[80px] rounded-full"></div>
+</div>
+<!-- Skeleton Card 2 -->
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-between border-t border-transparent">
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-6 h-6 rounded-full border-2 border-outline/20 animate-pulse-subtle"></div>
+<div class="h-5 bg-surface-container-high rounded-md animate-pulse-subtle w-3/4"></div>
+</div>
+<div class="h-16 bg-surface-container-high/40 rounded-xl animate-pulse-subtle w-full"></div>
+</div>
+<div class="mt-6 flex justify-between items-center">
+<div class="h-4 bg-surface-container-high rounded-md animate-pulse-subtle w-20"></div>
+<div class="h-6 w-12 bg-surface-container-high rounded-full animate-pulse-subtle"></div>
+</div>
+</div>
+<!-- Skeleton Card 3 (Bento Style) -->
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col gap-4 border-t border-transparent">
+<div class="h-32 bg-surface-container-high/20 rounded-xl animate-pulse-subtle relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-tr from-surface-container-high to-transparent opacity-50"></div>
+</div>
+<div class="h-5 bg-surface-container-high rounded-md animate-pulse-subtle w-1/2"></div>
+<div class="h-4 bg-surface-container-high/50 rounded-md animate-pulse-subtle w-full"></div>
+</div>
+<!-- Skeleton Card 4 -->
+<div class="bg-surface-container-low p-6 rounded-xl flex flex-col justify-between border-t border-transparent">
+<div class="flex justify-between items-center mb-4">
+<div class="h-6 w-24 bg-tertiary/10 rounded-full animate-pulse-subtle"></div>
+<div class="w-4 h-4 bg-surface-container-high rounded-full animate-pulse-subtle"></div>
+</div>
+<div class="h-12 bg-surface-container-high/40 rounded-lg animate-pulse-subtle w-full mb-6"></div>
+<div class="h-4 bg-surface-container-high rounded-md animate-pulse-subtle w-32"></div>
+</div>
+<!-- Skeleton Card 5 -->
+<div class="bg-surface-container-low p-6 rounded-xl flex items-center gap-6 border-t border-transparent xl:col-span-1">
+<div class="w-16 h-16 rounded-xl bg-surface-container-high animate-pulse-subtle flex-shrink-0"></div>
+<div class="flex-1 space-y-3">
+<div class="h-5 bg-surface-container-high rounded-md animate-pulse-subtle w-4/5"></div>
+<div class="h-4 bg-surface-container-high/50 rounded-md animate-pulse-subtle w-1/2"></div>
+</div>
+</div>
+</div>
+<!-- Secondary Loading Section -->
+<section class="mt-16">
+<div class="h-8 w-40 bg-surface-container-low rounded-lg animate-pulse-subtle mb-8"></div>
+<div class="space-y-2">
+<!-- No-Line List Rule applied: Spacing over borders -->
+<div class="h-16 bg-surface-container-low/30 rounded-xl animate-pulse-subtle w-full flex items-center px-6 gap-6">
+<div class="w-6 h-6 rounded-md bg-surface-container-high"></div>
+<div class="h-4 bg-surface-container-high/60 rounded-md w-1/3"></div>
+<div class="ml-auto h-4 bg-surface-container-high/60 rounded-md w-24"></div>
+</div>
+<div class="h-16 bg-surface-container-low/30 rounded-xl animate-pulse-subtle w-full flex items-center px-6 gap-6" style="animation-delay: 0.2s">
+<div class="w-6 h-6 rounded-md bg-surface-container-high"></div>
+<div class="h-4 bg-surface-container-high/60 rounded-md w-1/4"></div>
+<div class="ml-auto h-4 bg-surface-container-high/60 rounded-md w-32"></div>
+</div>
+<div class="h-16 bg-surface-container-low/30 rounded-xl animate-pulse-subtle w-full flex items-center px-6 gap-6" style="animation-delay: 0.4s">
+<div class="w-6 h-6 rounded-md bg-surface-container-high"></div>
+<div class="h-4 bg-surface-container-high/60 rounded-md w-1/2"></div>
+<div class="ml-auto h-4 bg-surface-container-high/60 rounded-md w-20"></div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-6 mt-auto flex justify-between items-center px-12 border-t border-slate-900/50 bg-slate-950 font-['Inter'] text-xs uppercase tracking-widest">
+<span class="text-slate-500">© 2024 Odak Orchestrator</span>
+<div class="flex gap-8">
+<a class="text-slate-600 hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">Durum</a>
+<a class="text-slate-600 hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">İstatistikler</a>
+<a class="text-slate-600 hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">Gizlilik</a>
+</div>
+</footer>
+<!-- Floating Action Button (FAB) - Suppressed on loading for focus, but implied in shell -->
+<div class="fixed bottom-10 right-10 z-50">
+<button class="w-14 h-14 rounded-full bg-gradient-to-tr from-primary to-primary-container flex items-center justify-center text-on-primary shadow-2xl scale-95 active:scale-90 transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+</div>
+</body></html>

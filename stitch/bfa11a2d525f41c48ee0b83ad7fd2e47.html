@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#23293c",
+                        "surface-tint": "#bdc2ff",
+                        "surface-bright": "#33394c",
+                        "tertiary-fixed-dim": "#ffb2b9",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#1d00a5",
+                        "background": "#0c1324",
+                        "surface-variant": "#2e3447",
+                        "surface-dim": "#0c1324",
+                        "on-primary-fixed": "#000767",
+                        "on-tertiary-fixed": "#400010",
+                        "on-background": "#dce1fb",
+                        "inverse-on-surface": "#2a3043",
+                        "on-surface-variant": "#c7c4d7",
+                        "primary": "#bdc2ff",
+                        "tertiary": "#ffb2b9",
+                        "outline-variant": "#464554",
+                        "primary-container": "#7c87f3",
+                        "on-secondary-fixed": "#0f0069",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-tertiary-container": "#5b001a",
+                        "tertiary-fixed": "#ffdadc",
+                        "primary-fixed": "#e0e0ff",
+                        "secondary-container": "#3626ce",
+                        "surface-container-highest": "#2e3447",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "on-secondary-container": "#b3b1ff",
+                        "outline": "#908fa0",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "inverse-primary": "#4953bc",
+                        "on-primary-container": "#081486",
+                        "surface-container-lowest": "#070d1f",
+                        "on-error": "#690005",
+                        "secondary": "#c3c0ff",
+                        "surface-container": "#191f31",
+                        "secondary-fixed": "#e2dfff",
+                        "inverse-surface": "#dce1fb",
+                        "on-tertiary": "#67001f",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "surface": "#0c1324",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ea6479",
+                        "on-tertiary-fixed-variant": "#891933",
+                        "on-primary": "#131e8c",
+                        "surface-container-low": "#151b2d",
+                        "on-surface": "#dce1fb",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0c1324;
+            color: #dce1fb;
+            font-family: 'Inter', sans-serif;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-8 h-20 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tighter text-slate-50 font-headline">Odak</span>
+<div class="hidden md:flex gap-6">
+<a class="text-slate-400 hover:text-slate-200 font-['Manrope'] font-medium tracking-tight hover:bg-slate-800/40 transition-colors duration-300" href="#">Bugün</a>
+<a class="text-slate-400 hover:text-slate-200 font-['Manrope'] font-medium tracking-tight hover:bg-slate-800/40 transition-colors duration-300" href="#">Planlanmış</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary-container px-6 py-2 rounded-xl font-headline font-bold scale-95 active:opacity-80 transition-all">
+                Yeni Görev
+            </button>
+<div class="flex gap-2">
+<span class="material-symbols-outlined p-2 text-indigo-300 font-semibold border-b-2 border-indigo-500 pb-1 cursor-pointer">settings</span>
+<span class="material-symbols-outlined p-2 text-slate-400 hover:text-slate-200 cursor-pointer">account_circle</span>
+</div>
+</div>
+</nav>
+<div class="flex pt-20 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="hidden md:flex flex-col py-8 gap-4 h-screen w-64 bg-slate-900/50 font-['Inter'] text-sm tracking-wide">
+<div class="px-8 mb-4">
+<div class="flex items-center gap-3 mb-6">
+<img alt="Kullanıcı Profili" class="w-10 h-10 rounded-full object-cover" data-alt="portrait of a professional creative designer in a minimalist dark studio setting with cinematic lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlRsBps4DPbCzXdNKcb9Ck7Ru__2wWeqUPi1kCVdRV4twsUuWYXD2k1ZWm7M7VD0w0MFyvQImpGtwFi4-PzV3hvGD7ACRdB107z7V-PKJ39u9ANlCXNVzUzXTHzoGybmZ30pZthzUKx3xNvEJlorgtB0KNRhc27avXyDpwt-CF0qR_cPTRmN_XefhyM9BKu4C9hPu1qZdFywN4Mo9r4-G1IvajbTFFLDUZt-5HUMFLUc6BhAobWC7IG9emsw_9xkF78jN-uYAgOFM"/>
+<div>
+<p class="text-slate-50 font-bold font-headline">Hoş Geldin</p>
+<p class="text-slate-500 text-xs">Odaklanma Zamanı</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-500 hover:text-slate-300 px-6 py-3 hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">list_alt</span>
+                    Tüm Görevler
+                </a>
+<a class="flex items-center gap-3 text-slate-500 hover:text-slate-300 px-6 py-3 hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">radio_button_checked</span>
+                    Aktif
+                </a>
+<a class="flex items-center gap-3 text-slate-500 hover:text-slate-300 px-6 py-3 hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">check_circle</span>
+                    Tamamlanmış
+                </a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 pb-8">
+<a class="flex items-center gap-3 text-slate-500 hover:text-slate-300 px-6 py-3 hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">archive</span>
+                    Arşiv
+                </a>
+<a class="flex items-center gap-3 text-slate-500 hover:text-slate-300 px-6 py-3 hover:bg-slate-800/50 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-lg">delete</span>
+                    Çöp Kutusu
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto no-scrollbar bg-surface px-6 md:px-12 py-12">
+<div class="max-w-4xl mx-auto">
+<header class="mb-12">
+<h1 class="text-4xl font-extrabold font-headline tracking-tighter text-on-surface mb-2">Ayarlar</h1>
+<p class="text-on-surface-variant font-body">Kişisel çalışma alanınızı ve tercihlerini yönetin.</p>
+</header>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-1 md:grid-cols-6 gap-6">
+<!-- Profile Section (Large Card) -->
+<section class="md:col-span-4 bg-surface-container-low p-8 rounded-xl relative overflow-hidden flex flex-col gap-6">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/10 blur-[60px] rounded-full -mr-16 -mt-16"></div>
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-headline font-bold text-on-surface">Profil</h2>
+<button class="text-primary text-sm font-semibold hover:underline">Düzenle</button>
+</div>
+<div class="flex flex-col md:flex-row gap-8 items-center">
+<div class="relative group">
+<img alt="Profile" class="w-24 h-24 rounded-2xl object-cover ring-2 ring-primary/20 group-hover:ring-primary transition-all duration-300" data-alt="high resolution close up portrait of a male user with natural soft lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDuEm9kYjWGxB37ofsF4zdVFJIxqsjtkEehBix0JzO3A1GQ_5RY51B-qq8BHGlbTAAD0GQEN-DOhQVOM4KP7u8nGv9xMQZIOngP8Y95BDMhWkaGnGnG8scAXNbsmMLSH5g-j1bpRH4nZbCXgLA09NCRtyTU7OQifLOsNdf35F8wByBtel7K-kyQR-XUZi2fJTO1rWik1h9NHqVY55oySsJZASAUiSWcYI8upL-LMNKc8J6K4uSUVtQepfmEcTomRbqMDdpW_MEsl0"/>
+<div class="absolute -bottom-2 -right-2 bg-surface-container-highest p-2 rounded-lg shadow-xl cursor-pointer hover:bg-surface-bright transition-colors">
+<span class="material-symbols-outlined text-primary text-sm">photo_camera</span>
+</div>
+</div>
+<div class="flex-1 text-center md:text-left space-y-1">
+<p class="text-2xl font-bold font-headline text-on-surface">Can Berk</p>
+<p class="text-on-surface-variant">can.berk@odak.io</p>
+<p class="text-xs uppercase tracking-widest text-primary/60 font-bold pt-2">Kıdemli Üretkenlik Uzmanı</p>
+</div>
+</div>
+</section>
+<!-- Theme Selection (Square Card) -->
+<section class="md:col-span-2 bg-surface-container-low p-8 rounded-xl flex flex-col justify-between">
+<h2 class="text-xl font-headline font-bold text-on-surface mb-6">Tema</h2>
+<div class="flex flex-col gap-3">
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-container-high border border-primary/20 cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">dark_mode</span>
+<span class="text-sm font-medium">Koyu</span>
+</div>
+<div class="w-4 h-4 rounded-full border-4 border-primary bg-primary"></div>
+</label>
+<label class="flex items-center justify-between p-3 rounded-lg bg-surface-variant/30 hover:bg-surface-variant/50 transition-colors cursor-pointer">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">light_mode</span>
+<span class="text-sm font-medium text-on-surface-variant">Açık</span>
+</div>
+<div class="w-4 h-4 rounded-full border border-outline"></div>
+</label>
+</div>
+</section>
+<!-- Notifications (Asymmetric Horizontal Card) -->
+<section class="md:col-span-3 bg-surface-container-low p-8 rounded-xl flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-tertiary">notifications_active</span>
+<h2 class="text-xl font-headline font-bold text-on-surface">Bildirimler</h2>
+</div>
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<p class="font-medium text-on-surface">E-posta Bildirimleri</p>
+<p class="text-xs text-on-surface-variant">Haftalık özetler ve önemli güncellemeler.</p>
+</div>
+<div class="w-12 h-6 bg-primary-container rounded-full relative cursor-pointer flex items-center px-1">
+<div class="absolute right-1 w-4 h-4 bg-on-primary-container rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="font-medium text-on-surface">Masaüstü Anlık</p>
+<p class="text-xs text-on-surface-variant">Yeni görev atandığında anında uyar.</p>
+</div>
+<div class="w-12 h-6 bg-surface-variant rounded-full relative cursor-pointer flex items-center px-1">
+<div class="w-4 h-4 bg-outline rounded-full"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Account & Security (Asymmetric Horizontal Card) -->
+<section class="md:col-span-3 bg-surface-container-low p-8 rounded-xl flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary">security</span>
+<h2 class="text-xl font-headline font-bold text-on-surface">Hesap ve Güvenlik</h2>
+</div>
+<div class="space-y-4">
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-surface-container-highest/40 hover:bg-surface-container-highest transition-all group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">password</span>
+<span class="text-sm font-medium">Şifre Değiştir</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+<button class="w-full flex items-center justify-between p-4 rounded-xl bg-surface-container-highest/40 hover:bg-surface-container-highest transition-all group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-on-surface-variant">fingerprint</span>
+<span class="text-sm font-medium">İki Faktörlü Doğrulama</span>
+</div>
+<span class="material-symbols-outlined text-outline group-hover:translate-x-1 transition-transform">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Privacy (Small Wide Card) -->
+<section class="md:col-span-6 bg-surface-container-low p-8 rounded-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">privacy_tip</span>
+</div>
+<div>
+<h2 class="text-xl font-headline font-bold text-on-surface">Gizlilik Tercihleri</h2>
+<p class="text-on-surface-variant text-sm">Verilerinizin nasıl paylaşıldığını ve saklandığını kontrol edin.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 rounded-xl bg-surface-variant text-on-surface text-sm font-bold hover:bg-surface-bright transition-colors">Verilerimi İndir</button>
+<button class="px-6 py-2.5 rounded-xl border border-error/30 text-error text-sm font-bold hover:bg-error/10 transition-colors">Hesabı Sil</button>
+</div>
+</section>
+</div>
+<!-- Footer Section -->
+<footer class="mt-20 py-8 border-t border-slate-900/50 flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500 font-['Inter'] text-xs uppercase tracking-widest">
+<p>© 2024 Odak Orchestrator</p>
+<div class="flex gap-8">
+<a class="hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">Durum</a>
+<a class="hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">İstatistikler</a>
+<a class="hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">Gizlilik</a>
+</div>
+</footer>
+</div>
+</main>
+</div>
+<!-- Floating Action for Mobile Settings Save (Optional context-focused) -->
+<button class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-br from-primary to-primary-container text-on-primary-container rounded-full shadow-2xl flex items-center justify-center">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">save</span>
+</button>
+</body></html>
