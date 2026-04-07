@@ -36,8 +36,8 @@ const LoadingScreen = () => (
           Yeni Görev
         </button>
         <div className="navbar-icons">
-          <button className="icon-btn"><Icon name="settings" /></button>
-          <button className="icon-btn"><Icon name="account_circle" /></button>
+          <button className="icon-btn" aria-label="Ayarlar"><Icon name="settings" /></button>
+          <button className="icon-btn" aria-label="Profil"><Icon name="account_circle" /></button>
         </div>
       </div>
     </header>
@@ -77,7 +77,7 @@ const ErrorScreen = () => (
         <span className="logo">Odak</span>
       </div>
       <div className="navbar-actions">
-        <button className="icon-btn"><Icon name="settings" /></button>
+        <button className="icon-btn" aria-label="Ayarlar"><Icon name="settings" /></button>
       </div>
     </header>
 
@@ -128,8 +128,8 @@ const EmptyStateScreen = () => (
           Yeni Görev
         </button>
         <div className="navbar-icons">
-          <button className="icon-btn"><Icon name="settings" /></button>
-          <button className="icon-btn"><Icon name="account_circle" /></button>
+          <button className="icon-btn" aria-label="Ayarlar"><Icon name="settings" /></button>
+          <button className="icon-btn" aria-label="Profil"><Icon name="account_circle" /></button>
         </div>
       </div>
     </header>
@@ -274,7 +274,7 @@ const SettingsScreen = () => {
           </button>
           <div className="navbar-icons">
             <button className="icon-btn active"><Icon name="settings" /></button>
-            <button className="icon-btn"><Icon name="account_circle" /></button>
+            <button className="icon-btn" aria-label="Profil"><Icon name="account_circle" /></button>
           </div>
         </div>
       </header>
@@ -501,7 +501,7 @@ const TaskList = () => {
           </button>
           <div className="navbar-icons">
             <Link to="/ayarlar" className="icon-btn"><Icon name="settings" /></Link>
-            <button className="icon-btn"><Icon name="account_circle" /></button>
+            <button className="icon-btn" aria-label="Profil"><Icon name="account_circle" /></button>
           </div>
         </div>
       </header>
