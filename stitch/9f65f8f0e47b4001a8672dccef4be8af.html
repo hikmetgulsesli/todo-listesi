@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Odak Orchestrator - Görevler</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-high": "#23293c",
+                        "surface-tint": "#bdc2ff",
+                        "surface-bright": "#33394c",
+                        "tertiary-fixed-dim": "#ffb2b9",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary": "#1d00a5",
+                        "background": "#0c1324",
+                        "surface-variant": "#2e3447",
+                        "surface-dim": "#0c1324",
+                        "on-primary-fixed": "#000767",
+                        "on-tertiary-fixed": "#400010",
+                        "on-background": "#dce1fb",
+                        "inverse-on-surface": "#2a3043",
+                        "on-surface-variant": "#c7c4d7",
+                        "primary": "#bdc2ff",
+                        "tertiary": "#ffb2b9",
+                        "outline-variant": "#464554",
+                        "primary-container": "#7c87f3",
+                        "on-secondary-fixed": "#0f0069",
+                        "primary-fixed-dim": "#bdc2ff",
+                        "on-tertiary-container": "#5b001a",
+                        "tertiary-fixed": "#ffdadc",
+                        "primary-fixed": "#e0e0ff",
+                        "secondary-container": "#3626ce",
+                        "surface-container-highest": "#2e3447",
+                        "on-secondary-fixed-variant": "#3323cc",
+                        "on-secondary-container": "#b3b1ff",
+                        "outline": "#908fa0",
+                        "secondary-fixed-dim": "#c3c0ff",
+                        "inverse-primary": "#4953bc",
+                        "on-primary-container": "#081486",
+                        "surface-container-lowest": "#070d1f",
+                        "on-error": "#690005",
+                        "secondary": "#c3c0ff",
+                        "surface-container": "#191f31",
+                        "secondary-fixed": "#e2dfff",
+                        "inverse-surface": "#dce1fb",
+                        "on-tertiary": "#67001f",
+                        "on-primary-fixed-variant": "#2f3aa3",
+                        "surface": "#0c1324",
+                        "error-container": "#93000a",
+                        "tertiary-container": "#ea6479",
+                        "on-tertiary-fixed-variant": "#891933",
+                        "on-primary": "#131e8c",
+                        "surface-container-low": "#151b2d",
+                        "on-surface": "#dce1fb",
+                        "error": "#ffb4ab"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #0c1324; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+        .custom-checkbox:checked { background-color: #bdc2ff; border-color: #bdc2ff; }
+        .tonal-shift-bg { background-color: #0c1324; }
+    </style>
+</head>
+<body class="text-on-background min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-slate-950/60 backdrop-blur-xl flex justify-between items-center px-8 h-20 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold tracking-tighter text-slate-50 font-headline">Odak</span>
+<nav class="hidden md:flex gap-6 font-['Manrope'] font-medium tracking-tight">
+<a class="text-indigo-300 font-semibold border-b-2 border-indigo-500 pb-1" href="#">Bugün</a>
+<a class="text-slate-400 hover:text-slate-200 transition-colors duration-300" href="#">Planlanmış</a>
+</nav>
+</div>
+<div class="flex-1 max-w-md mx-8">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-2 pl-10 pr-4 text-on-surface focus:ring-1 focus:ring-primary-container transition-all placeholder:text-outline/50" placeholder="Görevlerde ara..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-gradient-to-br from-primary to-primary-container text-on-primary font-headline font-bold px-5 py-2 rounded-xl scale-95 active:opacity-80 transition-all">Yeni Görev</button>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:bg-slate-800/40 rounded-lg transition-colors duration-300"><span class="material-symbols-outlined" data-icon="settings">settings</span></button>
+<button class="p-2 text-slate-400 hover:bg-slate-800/40 rounded-lg transition-colors duration-300"><span class="material-symbols-outlined" data-icon="account_circle">account_circle</span></button>
+</div>
+</div>
+</header>
+<div class="flex flex-1 pt-20">
+<!-- Side Navigation Bar -->
+<aside class="hidden lg:flex flex-col py-8 gap-4 h-screen w-64 fixed left-0 top-0 bg-slate-900/50 pt-24 font-['Inter'] text-sm tracking-wide">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3 mb-2">
+<img alt="Kullanıcı Profili" class="w-10 h-10 rounded-full bg-surface-container-high" data-alt="minimalist 3d avatar portrait of a creative professional with a clean modern aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmCFW4Wsrai2fvRA8YUV-KbdoGZxtxNWTxkoM0nH45a_QEVyuNNpVNQ2n_PlMyBT6gsb8OJJjtXNaWtKn7ctEVBAIYktXOHxsjakG8h-tZseixfJjC2PtalyHbSFlSCgDqQtbzOMNAIHMTy3BeDYtDEsx0JgkODm7en2JdoKvHdQR7BFM0tujEv8uj51L9xgGgdUGKP28X8d8lotMtfNa-h77tkbSmB3eYjCu3Pov3qSwR6V4aX43xaWAz2oEf-eoMtwKyctyxdQE"/>
+<div>
+<p class="text-slate-50 font-bold font-headline">Hoş Geldin</p>
+<p class="text-slate-500 text-xs">Odaklanma Zamanı</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col">
+<a class="flex items-center gap-3 bg-indigo-500/10 text-indigo-300 border-r-4 border-indigo-500 font-bold px-6 py-3 ease-in-out transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span> Tüm Görevler
+                </a>
+<a class="flex items-center gap-3 text-slate-500 hover:text-slate-300 px-6 py-3 hover:bg-slate-800/50 ease-in-out transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="radio_button_checked">radio_button_checked</span> Aktif
+                </a>
+<a class="flex items-center gap-3 text-slate-500 hover:text-slate-300 px-6 py-3 hover:bg-slate-800/50 ease-in-out transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span> Tamamlanmış
+                </a>
+</nav>
+<button class="mx-6 mt-4 py-2 rounded-xl bg-surface-container-high text-primary font-semibold text-center hover:bg-surface-bright transition-colors">
+                Hızlı Ekle
+            </button>
+<div class="mt-auto flex flex-col border-t border-slate-800/30 pt-4 pb-24">
+<a class="flex items-center gap-3 text-slate-600 hover:text-slate-300 px-6 py-2 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="archive">archive</span> Arşiv
+                </a>
+<a class="flex items-center gap-3 text-slate-600 hover:text-slate-300 px-6 py-2 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="delete">delete</span> Çöp Kutusu
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-64 p-8 bg-surface">
+<header class="mb-10 max-w-5xl mx-auto">
+<h1 class="text-4xl font-extrabold text-slate-50 font-headline mb-2 tracking-tight">Tüm Görevler</h1>
+<p class="text-on-surface-variant font-body">Bugün tamamlaman gereken 5 aktif görevin var.</p>
+<div class="mt-8 flex items-center gap-3">
+<button class="px-4 py-1.5 rounded-full text-xs font-semibold bg-primary text-on-primary">Tümü</button>
+<button class="px-4 py-1.5 rounded-full text-xs font-semibold bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors">Aktif</button>
+<button class="px-4 py-1.5 rounded-full text-xs font-semibold bg-surface-container-high text-on-surface-variant hover:text-primary transition-colors">Tamamlanmış</button>
+</div>
+</header>
+<div class="max-w-5xl mx-auto grid gap-6">
+<!-- Group: High Priority -->
+<section>
+<h2 class="text-sm font-bold uppercase tracking-widest text-rose-400 mb-4 px-2">Yüksek Öncelikli</h2>
+<div class="space-y-3">
+<!-- Task Card 1 -->
+<div class="group bg-surface-container-low hover:bg-surface-container-high rounded-xl p-5 flex items-start gap-4 transition-all duration-300 shadow-sm border border-transparent hover:border-outline-variant/20">
+<input class="mt-1 w-5 h-5 rounded-full border-2 border-outline bg-transparent text-primary focus:ring-0 cursor-pointer custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-lg font-semibold text-slate-100 group-hover:text-primary transition-colors font-headline">Q4 Proje Sunumu Hazırlığı</h3>
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">YÜKSEK</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 leading-relaxed line-clamp-2">Pazarlama stratejisi ve finansal projeksiyonları içeren detaylı sunum dosyasının tamamlanması ve görsellerin güncellenmesi.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4 text-xs text-outline font-medium">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span> 14 Ekim</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="category">category</span> İş</span>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-bright rounded-lg text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+<button class="p-1.5 hover:bg-surface-bright rounded-lg text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Task Card 2 -->
+<div class="group bg-surface-container-low hover:bg-surface-container-high rounded-xl p-5 flex items-start gap-4 transition-all duration-300 shadow-sm border border-transparent hover:border-outline-variant/20">
+<input class="mt-1 w-5 h-5 rounded-full border-2 border-outline bg-transparent text-primary focus:ring-0 cursor-pointer custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-lg font-semibold text-slate-100 group-hover:text-primary transition-colors font-headline">Müşteri Sözleşmesi Revizesi</h3>
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-rose-500/10 text-rose-400 border border-rose-500/20">YÜKSEK</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 leading-relaxed">Hukuk biriminden gelen geri bildirimlere göre gizlilik maddelerinin yeniden düzenlenmesi.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4 text-xs text-outline font-medium">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span> Bugün</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="flag">flag</span> Acil</span>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-bright rounded-lg text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+<button class="p-1.5 hover:bg-surface-bright rounded-lg text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Group: Medium Priority -->
+<section class="mt-6">
+<h2 class="text-sm font-bold uppercase tracking-widest text-amber-400 mb-4 px-2">Orta Öncelikli</h2>
+<div class="space-y-3">
+<!-- Task Card 3 -->
+<div class="group bg-surface-container-low hover:bg-surface-container-high rounded-xl p-5 flex items-start gap-4 transition-all duration-300 shadow-sm border border-transparent hover:border-outline-variant/20">
+<input class="mt-1 w-5 h-5 rounded-full border-2 border-outline bg-transparent text-primary focus:ring-0 cursor-pointer custom-checkbox" type="checkbox"/>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h3 class="text-lg font-semibold text-slate-100 group-hover:text-primary transition-colors font-headline">Haftalık Bülten Yazımı</h3>
+<span class="px-3 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">ORTA</span>
+</div>
+<p class="text-on-surface-variant text-sm mb-4 leading-relaxed">Topluluk için teknoloji haberleri ve iç duyurulardan oluşan e-posta içeriği.</p>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4 text-xs text-outline font-medium">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="calendar_today">calendar_today</span> Yarın</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm" data-icon="edit_note">edit_note</span> İçerik</span>
+</div>
+<div class="flex gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 hover:bg-surface-bright rounded-lg text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg" data-icon="edit">edit</span></button>
+<button class="p-1.5 hover:bg-surface-bright rounded-lg text-slate-400 hover:text-error transition-colors"><span class="material-symbols-outlined text-lg" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Group: Low Priority -->
+<section class="mt-6">
+<h2 class="text-sm font-bold uppercase tracking-widest text-emerald-400 mb-4 px-2">Düşük Öncelikli</h2>
+<div class="grid md:grid-cols-2 gap-4">
+<!-- Bento-style smaller cards for lower priority tasks -->
+<div class="group bg-surface-container-low hover:bg-surface-container-high rounded-xl p-4 flex flex-col gap-3 transition-all duration-300 border border-transparent hover:border-outline-variant/10">
+<div class="flex justify-between">
+<input class="w-5 h-5 rounded-full border-2 border-outline bg-transparent text-primary focus:ring-0 cursor-pointer custom-checkbox" type="checkbox"/>
+<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">DÜŞÜK</span>
+</div>
+<h3 class="font-bold text-slate-100 font-headline group-hover:text-primary transition-colors">Ofis Bitkilerini Sula</h3>
+<div class="mt-auto pt-2 flex justify-between items-center border-t border-slate-800/30">
+<span class="text-[10px] text-outline font-bold">Haftalık</span>
+<button class="text-slate-500 hover:text-error transition-colors"><span class="material-symbols-outlined text-base" data-icon="delete">delete</span></button>
+</div>
+</div>
+<div class="group bg-surface-container-low hover:bg-surface-container-high rounded-xl p-4 flex flex-col gap-3 transition-all duration-300 border border-transparent hover:border-outline-variant/10">
+<div class="flex justify-between">
+<input checked="" class="w-5 h-5 rounded-full border-2 border-outline bg-transparent text-primary focus:ring-0 cursor-pointer custom-checkbox" type="checkbox"/>
+<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">DÜŞÜK</span>
+</div>
+<h3 class="font-bold text-slate-500 font-headline line-through">Arşiv Kutularını Etiketle</h3>
+<div class="mt-auto pt-2 flex justify-between items-center border-t border-slate-800/30">
+<span class="text-[10px] text-outline font-bold">Tamamlandı</span>
+<button class="text-slate-500 hover:text-error transition-colors"><span class="material-symbols-outlined text-base" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Footer -->
+<footer class="w-full py-6 mt-auto bg-slate-950 flex justify-between items-center px-12 border-t border-slate-900/50">
+<p class="font-['Inter'] text-xs uppercase tracking-widest text-slate-600">© 2024 Odak Orchestrator</p>
+<div class="flex gap-8">
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-600 hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">Durum</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-600 hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">İstatistikler</a>
+<a class="font-['Inter'] text-xs uppercase tracking-widest text-slate-600 hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">Gizlilik</a>
+</div>
+</footer>
+<!-- Mobile Bottom Navigation (Hidden on MD up) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-slate-900/90 backdrop-blur-md flex justify-around py-3 px-6 z-50 border-t border-slate-800/50">
+<button class="flex flex-col items-center gap-1 text-indigo-400">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="text-[10px] font-bold uppercase">Bugün</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="text-[10px] font-bold uppercase">Plan</span>
+</button>
+<button class="flex flex-col items-center gap-1 -mt-8 bg-primary p-3 rounded-full shadow-lg shadow-primary/20 text-on-primary">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="text-[10px] font-bold uppercase">Veri</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-500">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold uppercase">Profil</span>
+</button>
+</nav>
+</body></html>

@@ -1,0 +1,32 @@
+# todo-listesi
+## 1 Genel
+Proje: todo-listesi Platform: Web SPA. Gorev listesi. Gorev olusturma tamamlama silme, onem derecesi, filtreleme, arama, koyu tema, minimal.
+## 2 Ozellikler
+1 Ana Liste Tum gorevler arama filtreleme
+2 Gorev Olusturma Yeni gorev formu
+3 Gorev Duzenleme Gorev ici duzenleme
+4 Tamamlama Gorev tamamlama toggle
+5 Onem Derecesi Dusuk orta yuksek onem
+6 Filtreler Aktif tamamlanmis hepsi
+7 Arama Gorev adina gore arama
+8 Koyu Tema slate-950
+## 3 Ekranlar
+| # Ekran Tur Aciklama |
+|---|---|
+| 1 Ana Liste list-view Gorev listesi filtreler |
+| 2 Gorev Formu form-view Olusturma duzenleme |
+| 3 Ayarlar settings Tema tercihleri |
+| 4 Bos Durum empty-state Liste bos |
+| 5 Yukleme loading Skeleton |
+| 6 Hata error API hatasi |
+
+Generate a SEPARATE screen design for EVERY page, view, modal, dialog, tab panel, and settings screen described in this PRD. Do NOT skip ANY screen — even if it seems minor.
+
+MANDATORY SCREENS:
+- If the PRD mentions "settings" or "ayarlar" → generate a Settings screen
+- If the PRD mentions tabs or bottom navigation → generate EACH tab view as a separate screen
+- If the PRD mentions modals (statistics, help, share, confirmation) → generate each as a separate screen
+- If the PRD mentions error states, empty states, loading states → generate those too
+- Generate at least as many screens as there are distinct views/pages/modals in the PRD
+
+All visible text must be in Turkish. Use a dark, modern theme.

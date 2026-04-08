@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Odak - Boş Durum</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-high": "#23293c",
+                    "surface-tint": "#bdc2ff",
+                    "surface-bright": "#33394c",
+                    "tertiary-fixed-dim": "#ffb2b9",
+                    "on-error-container": "#ffdad6",
+                    "on-secondary": "#1d00a5",
+                    "background": "#0c1324",
+                    "surface-variant": "#2e3447",
+                    "surface-dim": "#0c1324",
+                    "on-primary-fixed": "#000767",
+                    "on-tertiary-fixed": "#400010",
+                    "on-background": "#dce1fb",
+                    "inverse-on-surface": "#2a3043",
+                    "on-surface-variant": "#c7c4d7",
+                    "primary": "#bdc2ff",
+                    "tertiary": "#ffb2b9",
+                    "outline-variant": "#464554",
+                    "primary-container": "#7c87f3",
+                    "on-secondary-fixed": "#0f0069",
+                    "primary-fixed-dim": "#bdc2ff",
+                    "on-tertiary-container": "#5b001a",
+                    "tertiary-fixed": "#ffdadc",
+                    "primary-fixed": "#e0e0ff",
+                    "secondary-container": "#3626ce",
+                    "surface-container-highest": "#2e3447",
+                    "on-secondary-fixed-variant": "#3323cc",
+                    "on-secondary-container": "#b3b1ff",
+                    "outline": "#908fa0",
+                    "secondary-fixed-dim": "#c3c0ff",
+                    "inverse-primary": "#4953bc",
+                    "on-primary-container": "#081486",
+                    "surface-container-lowest": "#070d1f",
+                    "on-error": "#690005",
+                    "secondary": "#c3c0ff",
+                    "surface-container": "#191f31",
+                    "secondary-fixed": "#e2dfff",
+                    "inverse-surface": "#dce1fb",
+                    "on-tertiary": "#67001f",
+                    "on-primary-fixed-variant": "#2f3aa3",
+                    "surface": "#0c1324",
+                    "error-container": "#93000a",
+                    "tertiary-container": "#ea6479",
+                    "on-tertiary-fixed-variant": "#891933",
+                    "on-primary": "#131e8c",
+                    "surface-container-low": "#151b2d",
+                    "on-surface": "#dce1fb",
+                    "error": "#ffb4ab"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #0c1324;
+            color: #dce1fb;
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #bdc2ff 0%, #7c87f3 100%);
+        }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-hidden">
+<!-- SideNavBar Integration -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-900/50 flex flex-col py-8 gap-4 font-['Inter'] text-sm tracking-wide z-40">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black text-slate-50">Odak</h1>
+</div>
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close-up portrait of a professional man with clean lighting and neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQJpqASzSNLW_55AO2yMLMXywBRWDc7gZhJkYh2U2W-rypka7_Wdi_t0JoGAUJyCAAZa1tGluzyhftNvIf3QDUWYReDRpd4aXWFIX1CmSShIciJfa6uydZd8zy7It2552XFUKr_AGvg9FK6ZXE-tIaI8_wuDvGT8phcvUu7XuXpzAk4MIn5aTZpjxfsJ8sXfPHKoGjXZkz8wlPhf4vpqYB6CtHUZvfX_i33kHPYL7GRjQ_naqszmOMFgVlvkhWBIpB3UZCR1q6m98"/>
+</div>
+<div>
+<p class="text-slate-50 font-bold">Hoş Geldin</p>
+<p class="text-xs text-slate-500">Odaklanma Zamanı</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="bg-indigo-500/10 text-indigo-300 border-r-4 border-indigo-500 font-bold flex items-center gap-3 px-6 py-3 ease-in-out transition-all duration-200" href="#">
+<span class="material-symbols-outlined">list_alt</span>
+                Tüm Görevler
+            </a>
+<a class="text-slate-500 hover:text-slate-300 hover:bg-slate-800/50 px-6 py-3 flex items-center gap-3 ease-in-out transition-all duration-200" href="#">
+<span class="material-symbols-outlined">radio_button_checked</span>
+                Aktif
+            </a>
+<a class="text-slate-500 hover:text-slate-300 hover:bg-slate-800/50 px-6 py-3 flex items-center gap-3 ease-in-out transition-all duration-200" href="#">
+<span class="material-symbols-outlined">check_circle</span>
+                Tamamlanmış
+            </a>
+</nav>
+<div class="mt-auto px-6 space-y-1">
+<a class="text-slate-500 hover:text-slate-300 hover:bg-slate-800/50 py-3 flex items-center gap-3 ease-in-out transition-all duration-200" href="#">
+<span class="material-symbols-outlined">archive</span>
+                Arşiv
+            </a>
+<a class="text-slate-500 hover:text-slate-300 hover:bg-slate-800/50 py-3 flex items-center gap-3 ease-in-out transition-all duration-200" href="#">
+<span class="material-symbols-outlined">delete</span>
+                Çöp Kutusu
+            </a>
+</div>
+</aside>
+<div class="flex-1 ml-64 flex flex-col">
+<!-- TopNavBar Integration -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] z-50 bg-slate-950/60 backdrop-blur-xl h-20 flex justify-between items-center px-8 font-['Manrope'] font-medium tracking-tight">
+<div class="flex items-center gap-8">
+<div class="flex gap-6">
+<a class="text-indigo-300 font-semibold border-b-2 border-indigo-500 pb-1" href="#">Bugün</a>
+<a class="text-slate-400 hover:text-slate-200 transition-colors duration-300" href="#">Planlanmış</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="bg-indigo-400 text-on-primary-container px-5 py-2 rounded-xl font-bold scale-95 active:opacity-80 transition-all">
+                    Yeni Görev
+                </button>
+<div class="flex gap-2">
+<button class="p-2 text-slate-400 hover:bg-slate-800/40 rounded-lg transition-all">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="p-2 text-slate-400 hover:bg-slate-800/40 rounded-lg transition-all">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content: Empty State Canvas -->
+<main class="flex-1 mt-20 p-8 flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Background Decorative Elements -->
+<div class="absolute top-1/4 left-1/4 w-96 h-96 bg-primary/5 rounded-full blur-[120px] -z-10"></div>
+<div class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-tertiary/5 rounded-full blur-[100px] -z-10"></div>
+<div class="max-w-md w-full text-center space-y-12">
+<!-- Illustration Section -->
+<div class="relative group">
+<div class="w-72 h-72 mx-auto rounded-[3rem] bg-surface-container-low flex items-center justify-center relative overflow-hidden transition-transform duration-500 hover:scale-105">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent"></div>
+<img class="w-full h-full object-cover opacity-40 mix-blend-overlay" data-alt="abstract minimalist 3d render of floating spheres and glass panels in deep indigo and violet colors with soft atmospheric lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqP8E-xHsCi9jtVLTeb_0QKPHR1OSG9Vv1KOwic4I3TPfFttkxfjzrc4H015wQtcvfPKwcnn0ucMosoO9KoQgvkkZF-B8qkNrpA8KpZ4FNS-Q3q8s5L98TVksBCMUbUuFU-XgHMgEgv3atTTXTtRJhzn7Q9IWudqfVsiYLgTgeuTvqs5_yN_uLVERjSe6DNCOBEhCaJ9o7d7Wjz3cMItwxGATOkWkrZDa6Q-GtuXDUsWAe-aKuYfWIq-c16zY3vCHJBLuUrQ7KVsY"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-24 h-24 rounded-full bg-surface-container-highest/80 backdrop-blur-md flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-5xl" style="font-variation-settings: 'wght' 200;">layers_clear</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Messaging -->
+<div class="space-y-4">
+<h2 class="font-headline text-4xl font-extrabold tracking-tight text-on-background">
+                        Henüz görev yok
+                    </h2>
+<p class="font-body text-on-surface-variant text-lg leading-relaxed max-w-sm mx-auto">
+                        Zihnindeki tüm işleri buraya dök, planlamaya ve odaklanmaya hemen başla.
+                    </p>
+</div>
+<!-- CTA -->
+<div>
+<button class="hero-gradient text-on-primary-container px-10 py-5 rounded-xl font-headline font-bold text-lg shadow-2xl shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-1 transition-all duration-300">
+                        İlk Görevini Oluştur
+                    </button>
+<p class="mt-6 font-body text-xs text-slate-600 uppercase tracking-widest">
+                        Kısayol: <span class="bg-surface-container-high px-2 py-1 rounded text-slate-400">⌘ N</span>
+</p>
+</div>
+</div>
+</main>
+<!-- Footer Integration -->
+<footer class="w-full py-6 bg-slate-950 flex justify-between items-center px-12 border-t border-slate-900/50 font-['Inter'] text-xs uppercase tracking-widest">
+<div class="text-slate-600">
+                © 2024 Odak Orchestrator
+            </div>
+<div class="flex gap-8">
+<a class="text-slate-600 hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">Durum</a>
+<a class="text-slate-600 hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">İstatistikler</a>
+<a class="text-slate-600 hover:text-indigo-400 opacity-70 hover:opacity-100 transition-all" href="#">Gizlilik</a>
+</div>
+</footer>
+</div>
+<!-- Floating UI Decoration -->
+<div class="fixed bottom-12 right-12 flex flex-col gap-4">
+<div class="p-4 bg-surface-container-high/60 backdrop-blur-xl rounded-xl border border-outline-variant/10 flex items-center gap-4 transition-all hover:bg-surface-container-high">
+<div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+<span class="text-xs font-medium text-on-surface-variant">Sistem Hazır</span>
+</div>
+</div>
+</body></html>
