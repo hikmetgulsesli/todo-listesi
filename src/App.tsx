@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type FormEvent } from 'react'
 import './App.css'
 
 interface Todo {
@@ -28,12 +28,15 @@ function App() {
   })
 
   const filteredTodos = todos.filter(todo => {
-    if (filter === 'aktif') return !todo.completed
-    if (filter === 'tamamlanmis') return todo.completed
-    const matchesSearch = searchQuery === '' || 
-      todo.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (todo.description?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false)
-    return matchesSearch
+    const matchesFilter =
+      filter === 'tum' ||
+      (filter === 'aktif' && !todo.completed) ||
+      (filter === 'tamamlanmis' && todo.completed)
+    const query = searchQuery.toLowerCase()
+    const matchesSearch = query === '' ||
+      todo.content.toLowerCase().includes(query) ||
+      (todo.description?.toLowerCase().includes(query) ?? false)
+    return matchesFilter && matchesSearch
   })
 
   const openCreateForm = () => {
@@ -65,7 +68,7 @@ function App() {
     setEditingTodo(null)
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     if (!formData.content.trim()) return
 
@@ -84,7 +87,7 @@ function App() {
       ))
     } else {
       const todo: Todo = {
-        id: Date.now().toString(),
+        id: crypto.randomUUID(),
         content: formData.content,
         completed: false,
         priority: formData.priority,
@@ -142,7 +145,7 @@ function App() {
           </nav>
         </div>
         <div className="header-search">
-          <span className="search-icon">search</span>
+          <span className="material-symbols-outlined search-icon" aria-hidden="true">search</span>
           <input
             type="text"
             className="search-input"
@@ -156,8 +159,8 @@ function App() {
             Yeni Görev
           </button>
           <div className="header-icons">
-            <button className="icon-btn" aria-label="Ayarlar">settings</button>
-            <button className="icon-btn" aria-label="Profil">account_circle</button>
+            <button className="icon-btn" aria-label="Ayarlar"><span className="material-symbols-outlined" aria-hidden="true">settings</span></button>
+            <button className="icon-btn" aria-label="Profil"><span className="material-symbols-outlined" aria-hidden="true">account_circle</span></button>
           </div>
         </div>
       </header>
@@ -173,15 +176,15 @@ function App() {
           </div>
           <nav className="sidebar-nav">
             <a className="sidebar-link active" href="#">
-              <span className="sidebar-icon">list_alt</span>
+              <span className="material-symbols-outlined sidebar-icon" aria-hidden="true">list_alt</span>
               Tüm Görevler
             </a>
             <a className="sidebar-link" href="#">
-              <span className="sidebar-icon">radio_button_checked</span>
+              <span className="material-symbols-outlined sidebar-icon" aria-hidden="true">radio_button_checked</span>
               Aktif
             </a>
             <a className="sidebar-link" href="#">
-              <span className="sidebar-icon">check_circle</span>
+              <span className="material-symbols-outlined sidebar-icon" aria-hidden="true">check_circle</span>
               Tamamlanmış
             </a>
           </nav>
@@ -190,11 +193,11 @@ function App() {
           </button>
           <div className="sidebar-footer">
             <a className="sidebar-footer-link" href="#">
-              <span className="sidebar-icon">archive</span>
+              <span className="material-symbols-outlined sidebar-icon" aria-hidden="true">archive</span>
               Arşiv
             </a>
             <a className="sidebar-footer-link" href="#">
-              <span className="sidebar-icon">delete</span>
+              <span className="material-symbols-outlined sidebar-icon" aria-hidden="true">delete</span>
               Çöp Kutusu
             </a>
           </div>
@@ -231,7 +234,7 @@ function App() {
           {filteredTodos.length === 0 ? (
             <div className="empty-state">
               <div className="empty-illustration">
-                <div className="empty-icon">layers_clear</div>
+                <div className="material-symbols-outlined empty-icon" aria-hidden="true">layers_clear</div>
               </div>
               <h2 className="empty-title">Henüz görev yok</h2>
               <p className="empty-description">
@@ -267,27 +270,27 @@ function App() {
                       <div className="task-meta-left">
                         {todo.dueDate && (
                           <span className="task-meta-item">
-                            <span className="meta-icon">calendar_today</span>
+                            <span className="material-symbols-outlined meta-icon" aria-hidden="true">calendar_today</span>
                             {formatDate(todo.dueDate)}
                           </span>
                         )}
                         {todo.category && (
                           <span className="task-meta-item">
-                            <span className="meta-icon">category</span>
+                            <span className="material-symbols-outlined meta-icon" aria-hidden="true">category</span>
                             {todo.category}
                           </span>
                         )}
                       </div>
                       <div className="task-actions">
                         <button
-                          className="task-action-btn edit"
+                          className="material-symbols-outlined task-action-btn edit"
                           onClick={() => openEditForm(todo)}
                           aria-label="Düzenle"
                         >
                           edit
                         </button>
                         <button
-                          className="task-action-btn delete"
+                          className="material-symbols-outlined task-action-btn delete"
                           onClick={() => deleteTodo(todo.id)}
                           aria-label="Sil"
                         >
@@ -316,22 +319,22 @@ function App() {
 
       <nav className="mobile-nav">
         <a href="#" className="mobile-nav-item active">
-          <span className="mobile-nav-icon">home</span>
+          <span className="material-symbols-outlined mobile-nav-icon" aria-hidden="true">home</span>
           <span>Bugün</span>
         </a>
         <a href="#" className="mobile-nav-item">
-          <span className="mobile-nav-icon">calendar_month</span>
+          <span className="material-symbols-outlined mobile-nav-icon" aria-hidden="true">calendar_month</span>
           <span>Plan</span>
         </a>
-        <button className="mobile-nav-add" onClick={openCreateForm}>
+        <button className="material-symbols-outlined mobile-nav-add" onClick={openCreateForm} aria-label="Ekle">
           add
         </button>
         <a href="#" className="mobile-nav-item">
-          <span className="mobile-nav-icon">bar_chart</span>
+          <span className="material-symbols-outlined mobile-nav-icon" aria-hidden="true">bar_chart</span>
           <span>Veri</span>
         </a>
         <a href="#" className="mobile-nav-item">
-          <span className="mobile-nav-icon">person</span>
+          <span className="material-symbols-outlined mobile-nav-icon" aria-hidden="true">person</span>
           <span>Profil</span>
         </a>
       </nav>
@@ -343,7 +346,7 @@ function App() {
               <h2 className="modal-title">
                 {editingTodo ? 'Görevi Düzenle' : 'Yeni Görev Oluştur'}
               </h2>
-              <button className="modal-close" onClick={closeForm} aria-label="Kapat">
+              <button className="material-symbols-outlined modal-close" onClick={closeForm} aria-label="Kapat">
                 close
               </button>
             </div>
